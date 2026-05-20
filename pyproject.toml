@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "metadata-removal"
+version = "0.1.0"
+description = "Strip metadata (EXIF/XMP/IPTC/ICC/PNG text chunks) from PNG and JPG images."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "Chip1210", email = "aristotlelim99@gmail.com" }]
+keywords = ["exif", "metadata", "privacy", "image", "png", "jpg", "jpeg"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "Pillow>=10.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["piexif>=1.1.3"]
+
+[project.scripts]
+clean-meta = "metadata_removal.cli:main"
+
+[project.gui-scripts]
+clean-meta-gui = "metadata_removal.gui:main"
+
+[project.urls]
+Homepage = "https://github.com/Chip1210/metadata-removal"
+
+[tool.setuptools.packages.find]
+include = ["metadata_removal*"]
